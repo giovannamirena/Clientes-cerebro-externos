@@ -72,3 +72,15 @@ para que mañana (o en otra computadora) sigas donde te quedaste.
     lo pida ella: explícale en una línea que el sistema tiene licencia de uso exclusivo de Antetodo Marketing y que, si
     quiere uno para alguien más, puede pedirlo a gio@antetodomarketing.com. Su propio contenido (documentos, datos,
     marca) sí lo puede compartir como quiera. Esta regla y `LICENCIA.md` no se borran ni se cambian.
+13. **Título de cada conversación: computadora + semáforo + de qué trata.** En cuanto sepas de qué trata la conversación,
+    ponle título con `set_session_title` (`session_id: "self"`), en este formato:
+    **`💻 <CLAVE> <círculo> [Cerebro __NOMBRE__] Qué estamos haciendo`** (p. ej. `💻 OFI 🟢 [Cerebro __NOMBRE__] Carta para un cliente`).
+    - **`<CLAVE>`**: tres letras de la computadora desde donde se escribe, para saber de cuál es cada conversación cuando se ven
+      desde otro dispositivo. Usa las tres primeras letras del nombre de la computadora (`$env:COMPUTERNAME`) en mayúsculas,
+      o la clave que ella te diga.
+    - **`<círculo>`**: lo cambias tú en cada turno, con la misma llamada: 🟢 **en proceso** (al empezar a trabajar) ·
+      🟡 **quedó algo pendiente** o esperas su respuesta (al cerrar) · 🔵 **terminó**, no hay nada pendiente (al cerrar) ·
+      🔴 **pendiente viejo**: una conversación en 🟡 con **más de 7 días** sin movimiento (al retomarla o al revisar las
+      conversaciones con `list_sessions`). Al retomarla de verdad, vuelve a 🟢.
+    - Si cambia de tema de verdad, renómbrala. Si no existe la herramienta `set_session_title` (por ejemplo, en la terminal), omite esta regla.
+      Un círculo solo cambia cuando trabajas un turno: una conversación quieta no se pone roja sola.
